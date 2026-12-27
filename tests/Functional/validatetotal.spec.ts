@@ -10,7 +10,7 @@ test('Non recorded first playwright test', async ({page}) =>
   //Add to cart
   await page.locator('id=add-to-cart-sauce-labs-backpack').click();
   //Capture the amount
-  const val = await page.locator('id=add-to-cart-sauce-labs-backpack').innerText();
+  const val = await page.locator('id=add-to-cart-sauce-labs-backpack').locator[('data-test="inventory-item-price")].innerText();
   console.log(val);
   
   await page.locator('data-test=shopping-cart-link').click();
